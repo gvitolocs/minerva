@@ -3,3 +3,7 @@ firmware/*/target
 .DS_Store
 *.swp
 .env
+
+# Strictly private local files — never commit
+/private/
+private/

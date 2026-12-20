@@ -1,7 +1,7 @@
 # Lucina Ink — implementation report
 
 Status as of 2026-10-24. Branch `lucina-ink` in the SecretaryIOS repo, worktree
-`/home/nez/Projects/.worktrees/SecretaryIOS/lucina-ink` on nezopt. **Nothing is deployed**: no production host,
+`<worktree>` on <dev-host>. **Nothing is deployed**: no production host,
 service or the owner's live Secretary data has been touched. The Kindle was only read, apart from the KOReader
 sleep screen the owner asked for.
 
@@ -73,7 +73,7 @@ SecretaryIOS workspace, because the server, MCP and web app are already here.
 
 ## 3. Tests actually run
 
-Results on nezopt (AMD Ryzen 5 7600, Linux), last run at commit `141d546`:
+Results on <dev-host> (AMD Ryzen 5 7600, Linux), last run at commit `141d546`:
 
 ```
 cargo fmt --all --check                                   → clean
@@ -108,7 +108,7 @@ Covered by tests:
 
 ### End to end with real data
 
-A local test server on nezopt with a throwaway data directory and test credentials; the owner's live server was not
+A local test server on <dev-host> with a throwaway data directory and test credentials; the owner's live server was not
 involved.
 
 | Check | Result |
@@ -139,7 +139,7 @@ No hardware performance numbers are claimed.
 
 ## 5. Emulator results
 
-These come from `docs/emulator-validation.md`, measured on nezopt with a release build.
+These come from `docs/emulator-validation.md`, measured on <dev-host> with a release build.
 
 | Measure | Result |
 |---|---|
@@ -172,7 +172,7 @@ emulated.
 **Next:**
 - Long-term memory references in Honcho: write only `{bookId, highlightId?, location, at}` pointers, never book
   text.
-- Model briefs through the existing local models on nezopt, opt-in.
+- Model briefs through the existing local models on <dev-host>, opt-in.
 - Register the same tools in the Rust Lucina (`lucina-tools`, branch `lucina-rs`).
 
 ## 7. Obsidian
@@ -224,7 +224,7 @@ The real vault on `pi-home` was indexed from a temporary copy, which was then de
 - Verus proves a simplified model, not the real Rust code.
 
 **Infrastructure**
-- `ClearAllForwardings yes` in the Mac's SSH config for `nezopt` silently drops `-L` tunnels; pass
+- `ClearAllForwardings yes` in the Mac's SSH config for `<dev-host>` silently drops `-L` tunnels; pass
   `-o ClearAllForwardings=no`.
 - ZCode headless runs are **blocked**: the CLI's registry hides the Start Plan account and falls back to a plan
   whose login fails. The desktop app works.

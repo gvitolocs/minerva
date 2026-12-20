@@ -14,7 +14,7 @@ identifiers are redacted. Every line says where its evidence came from.
 | Homebrew | `/opt/homebrew/bin/brew` | `which brew` |
 | Free disk | 17 GiB on the data volume (92% used) | `df -h ~` |
 
-Cross-compilation for the Kindle (ARMv7 hard-float, glibc) is not set up on the Mac. nezopt (Linux x86_64)
+Cross-compilation for the Kindle (ARMv7 hard-float, glibc) is not set up on the Mac. <dev-host> (Linux x86_64)
 is the better place for it.
 
 ## Kindle on USB
